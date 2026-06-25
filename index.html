@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Radiance Essentials | Fashion, Beauty & Skincare</title>
+    <!-- Google Fonts for a premium look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Color Palette and Variables */
+        :root {
+            --bg-dark: #121212;
+            --bg-card: #1c1c1c;
+            --text-light: #f5f5f5;
+            --text-muted: #b3b3b3;
+            --accent-gold: #D5B85A;
+            --accent-rose: #B08B82;
+            --accent-green: #768A77;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Montserrat', sans-serif;
+        }
+
+        /* Smooth scroll effect when clicking navigation items */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            padding: 0;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* Navigation */
+        header {
+            border-bottom: 1px solid rgba(213, 184, 90, 0.2);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            background-color: rgba(18, 18, 18, 0.95);
+            z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--accent-gold);
+        }
+
+        .logo span {
+            display: block;
+            font-size: 0.7rem;
+            font-family: var(--font-sans);
+            color: var(--text-muted);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            font-size: 0.9rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            max-width: 1200px;
+            margin: 4rem auto 2rem;
+            padding: 0 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .hero h1 span {
+            color: var(--accent-rose);
+            font-style: italic;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* Category Section Styling */
+        .category-section {
+            max-width: 1200px;
+            margin: 0 auto 5rem;
+            padding: 2rem;
+            scroll-margin-top: 100px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Subtitle line accents */
+        .section-title.fashion-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-gold);
+            margin: 0.5rem auto 0;
+        }
+
+        .section-title.beauty-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-rose);
+            margin: 0.5rem auto 0;
+        }
+
+        .section-title.skincare-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-green);
+            margin: 0.5rem auto 0;
+        }
+
+        .section-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Grid for Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* Product Card */
+        .product-card {
+            background-color: var(--bg-card);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border-color: rgba(213, 184, 90, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background-color: #2a2a2a;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .category-badge {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            color: var(--text-light);
+        }
+
+        .badge-fashion { background-color: var(--accent-gold); }
+        .badge-beauty { background-color: var(--accent-rose); }
+        .badge-skincare { background-color: var(--accent-green); }
+
+        .product-details {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-title {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .product-rating {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-review {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .product-review p {
+            margin-bottom: 0.8rem;
+        }
+
+        .review-highlight {
+            border-left: 2px solid var(--accent-rose);
+            padding-left: 0.8rem;
+            font-style: italic;
+            margin-top: 1rem;
+        }
+
+        .btn-affiliate {
+            display: block;
+            text-align: center;
+            background-color: transparent;
+            color: var(--accent-gold);
+            border: 1px solid var(--accent-gold);
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-affiliate:hover {
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+        }
+
+        /* INTERACTIVE FEEDBACK & STAR RATING SECTION */
+        .feedback-section {
+            background-color: #171717;
+            padding: 5rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            scroll-margin-top: 100px;
+        }
+
+        .feedback-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .feedback-container h2 {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--accent-rose);
+            margin-bottom: 1rem;
+        }
+
+        .feedback-container p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .feedback-form {
+            background-color: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        /* Interactive Star Rating CSS */
+        .star-rating-wrapper {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .star-rating-wrapper input {
+            display: none;
+        }
+
+        .star-rating-wrapper label {
+            font-size: 2.5rem;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.2s ease-in-out;
+        }
+
+        /* Highlight star on hover and selection */
+        .star-rating-wrapper input:checked ~ label,
+        .star-rating-wrapper label:hover,
+        .star-rating-wrapper label:hover ~ label {
+            color: var(--accent-gold);
+        }
+
+        .feedback-form input[type="text"],
+        .feedback-form input[type="email"],
+        .feedback-form textarea {
+            width: 100%;
+            background-color: #222;
+            border: 1px solid #333;
+            border-radius: 4px;
+            padding: 0.8rem 1rem;
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+
+        .feedback-form input:focus,
+        .feedback-form textarea:focus {
+            border-color: var(--accent-gold);
+            outline: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+            border: none;
+            padding: 1rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        /* About Section */
+        .about-section {
+            background-color: var(--bg-card);
+            padding: 5rem 2rem;
+            scroll-margin-top: 100px;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content h2 {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-gold);
+        }
+
+        .about-content p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        /* Footer & Disclaimers */
+        footer {
+            background-color: #0d0d0d;
+            padding: 3rem 2rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .footer-disclaimer {
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                DAILY RADIANCE
+                <span>Fashion | Beauty | Skincare</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#fashion">Fashion</a></li>
+                    <li><a href="#beauty">Beauty</a></li>
+                    <li><a href="#skincare">Skincare</a></li>
+                    <li><a href="#feedback">Your Feedback</a></li>
+                    <li><a href="#about">Philosophy</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / Welcome Section -->
+    <section class="hero">
+        <h1>Curated Essentials for your <span>Daily Glow</span></h1>
+        <p>Welcome to Daily Radiance Essentials. We thoroughly research, test, and write detailed reviews on the finest fashion collections, cosmetic must-haves, and science-backed skincare products.</p>
+    </section>
+
+    <!-- 1. FASHION SECTION -->
+    <section class="category-section" id="fashion">
+        <div class="section-header">
+            <h2 class="section-title fashion-title">Daily Fashion</h2>
+            <p class="section-subtitle">Effortless, timeless styles and curated apparel reviews to help you feel confident in what you wear every day.</p>
+        </div>
+        
+        <div class="products-grid">
+            <article class="product-card">
+                <div class="product-image">
+                    <span class="category-badge badge-fashion">Fashion</span>
+                    <img src="images/Trench Coat.jpg" alt="Classic Trench Coat">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Minimalist Classic Trench Coat</h3>
+                    <div class="product-rating">★★★★★</div>
+                    <div class="product-review">
+                        <p><strong>The Verdict:</strong> This trench coat balances structure and comfort exceptionally well. The fabric is highly durable and naturally water-resistant.</p>
+                        <p>It acts as the perfect layering piece, keeping you looking sharp and refined on breezy autumn or spring mornings.</p>
+                        <div class="review-highlight">"A classic piece that immediately brings any outfit together."</div>
+                    </div>
+                    <a href="YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="btn-affiliate">Check Price & Shop</a>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-image">
+                    <span class="category-badge badge-fashion">Fashion</span>
+                    <img src="images/Ankle Boot.avif" alt="Versatile Leather Boots">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Ankle Boot in Classic Black</h3>
+                    <div class="product-rating">★★★★☆</div>
+                    <div class="product-review">
+                        <p><strong>The Verdict:</strong> These boots proved both sturdy and remarkably easy to wear throughout a full day of walking. They transition smoothly from office wear to a casual night out.</p>
+                        <p>The premium leather stitching holds up great, and the heel is just the right height to stay highly functional.</p>
+                    </div>
+                    <a href="YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="btn-affiliate">Check Price & Shop</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 2. BEAUTY SECTION -->
+    <section class="category-section" id="beauty">
+        <div class="section-header">
+            <h2 class="section-title beauty-title">Radiant Beauty</h2>
+            <p class="section-subtitle">Real breakdowns of cosmetics, makeup must-haves, and tools designed to enhance your natural beauty effortlessly.</p>
+        </div>
+        
+        <div class="products-grid">
+            <article class="product-card">
+                <div class="product-image">
+                    <span class="category-badge badge-beauty">Beauty</span>
+                    <img src="images/Lip Tint.avif" alt="Velvet Lip Tint">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Velvet Matte Hydrating Lip Tint</h3>
+                    <div class="product-rating">★★★★☆</div>
+                    <div class="product-review">
+                        <p><strong>The Verdict:</strong> It is rare to find a matte finish that does not dry out your lips. This lightweight tint goes on smoothly, drying down to a soft, comfortable velvet feel.</p>
+                        <p>It stays beautifully pigmented through meals and wears off naturally into a gorgeous, subtle lip stain.</p>
+                        <div class="review-highlight">"Comfort and long-lasting pigmentation in one sleek bottle."</div>
+                    </div>
+                    <a href="YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="btn-affiliate">Check Price & Shop</a>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-image">
+                    <span class="category-badge badge-beauty">Beauty</span>
+                    <img src="images/SheerBlush.webp" alt="Cream Blush">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Sheer Luminous Liquid Blush</h3>
+                    <div class="product-rating">★★★★★</div>
+                    <div class="product-review">
+                        <p><strong>The Verdict:</strong> A highly buildable blush that gives skin a fresh-faced, dewy look. The gel-like texture melts seamlessly into both bare skin and high-coverage foundations.</p>
+                        <p>A little goes a long way, making a single tube incredibly cost-effective and a great value addition to your makeup bag.</p>
+                    </div>
+                    <a href="YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="btn-affiliate">Check Price & Shop</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- 3. SKINCARE SECTION -->
+    <section class="category-section" id="skincare">
+        <div class="section-header">
+            <h2 class="section-title skincare-title">Essential Skincare</h2>
+            <p class="section-subtitle">Science-backed formulas, nourishing serums, and daily routines designed to restore and maintain your skin's protective barrier.</p>
+        </div>
+        
+        <div class="products-grid">
+            <article class="product-card">
+                <div class="product-image">
+                    <span class="category-badge badge-skincare">Skincare</span>
+                    <img src="images/Dewy-Glow-Serum.jpg" alt="Hydrating Serum">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Dewy Glow Hyaluronic Serum</h3>
+                    <div class="product-rating">★★★★★ <span style="color: var(--text-muted); font-size: 0.8rem;">(Editor's Pick)</span></div>
+                    <div class="product-review">
+                        <p><strong>The Verdict:</strong> If your skin is prone to feeling dry or tight halfway through the day, this is a must-try. This serum hydrates deep within the skin's surface without a sticky feeling.</p>
+                        <p>Our reviewers noted a visibly smoother texture and a radiant plumpness after only two weeks of consistent daily application.</p>
+                        <div class="review-highlight">"Like a big drink of water for tired or dull skin."</div>
+                    </div>
+                    <a href="YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="btn-affiliate">Check Price & Shop</a>
+                </div>
+            </article>
+
+            <article class="product-card">
+                <div class="product-image">
+                    <span class="category-badge badge-skincare">Skincare</span>
+                    <img src="images/Repair Cream.avif" alt="Ceramide Moisturizer">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">Daily Barrier Repair Cream</h3>
+                    <div class="product-rating">★★★★★</div>
+                    <div class="product-review">
+                        <p><strong>The Verdict:</strong> Perfect for sensitive or redness-prone skin. It features a rich, soothing ceramide blend that reinforces your skin barrier while locking in deep moisture overnight.</p>
+                        <p>It contains zero synthetic fragrances, making it highly compatible with acne-prone or reactive skin types.</p>
+                    </div>
+                    <a href="YOUR_AFFILIATE_LINK_HERE" target="_blank" rel="noopener noreferrer" class="btn-affiliate">Check Price & Shop</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- NEW: FEEDBACK & STAR RATING SECTION -->
+    <section class="feedback-section" id="feedback">
+        <div class="feedback-container">
+            <h2>Let Us Know Your Thoughts</h2>
+            <p>Your feedback helps us curate better recommendations. Leave a star rating and tell us which products you would love to see tested next!</p>
+            
+            <!-- Using Web3Forms for Free Form Submissions -->
+            <form action="https://api.web3forms.com/submit" method="POST" class="feedback-form">
+                
+                <!-- Paste your Web3Forms Access Key below -->
+                <input type="hidden" name="access_key" value="0067a719-75c6-4d81-bae6-56a25989b610">
+                
+                <!-- Optional: redirection back to your home page after submission -->
+                <input type="hidden" name="subject" value="New Daily Radiance Essentials Feedback">
+                <input type="checkbox" name="botcheck" id="" style="display: none;">
+
+                <div class="form-group">
+                    <label>Select Rating</label>
+                    <div class="star-rating-wrapper">
+                        <input type="radio" id="star5" name="Rating" value="5 Stars" required>
+                        <label for="star5" title="5 stars">&#9733;</label>
+                        <input type="radio" id="star4" name="Rating" value="4 Stars">
+                        <label for="star4" title="4 stars">&#9733;</label>
+                        <input type="radio" id="star3" name="Rating" value="3 Stars">
+                        <label for="star3" title="3 stars">&#9733;</label>
+                        <input type="radio" id="star2" name="Rating" value="2 Stars">
+                        <label for="star2" title="2 stars">&#9733;</label>
+                        <input type="radio" id="star1" name="Rating" value="1 Star">
+                        <label for="star1" title="1 star">&#9733;</label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="userName">Your Name (Optional)</label>
+                    <input type="text" id="userName" name="Name" placeholder="e.g. Sarah J.">
+                </div>
+
+                <div class="form-group">
+                    <label for="userFeedback">Your Feedback</label>
+                    <textarea id="userFeedback" name="Feedback" rows="5" placeholder="Share your experience or request a review..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Submit Feedback</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="about-content">
+            <h2>Our Philosophy</h2>
+            <p>At Daily Radiance Essentials, we believe style and beauty should be straightforward, inspiring, and accessible. Our reviews and recommendations are focused solely on showing you options that genuinely perform.</p>
+            <p>Every review on this platform is guided by integrity. We focus on daily essentials that build up your skin's health, products that blend into your lifestyle easily, and designs that remain timeless.</p>
+        </div>
+    </section>
+
+    <!-- Footer with Crucial Affiliate Disclaimer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#fashion">Fashion</a>
+                <a href="#beauty">Beauty</a>
+                <a href="#skincare">Skincare</a>
+                <a href="#feedback">Your Feedback</a>
+                <a href="#about">Philosophy</a>
+            </div>
+            
+            <p>&copy; 2026 Daily Radiance Essentials. All rights reserved.</p>
+            
+            <div class="footer-disclaimer">
+                <p><strong>Disclaimer:</strong> Daily Radiance Essentials is a participant in various affiliate marketing programs. This means that we may receive a small commission when you purchase products through the links provided on this site, at no extra cost to you. This support allows us to continue putting products to the test and providing clear, independent reviews. We choose to feature products solely based on quality, effectiveness, and value.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
